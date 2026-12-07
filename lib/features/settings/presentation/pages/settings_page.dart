@@ -3,10 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../core/theme/mode/theme_mode_bloc.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_list_tile.dart';
+import '../../../../core/widgets/app_segmented_control.dart';
 import '../../../../core/widgets/app_switch.dart';
 import '../../../../core/widgets/app_top_bar.dart';
 import '../../../../core/widgets/section_overline.dart';
@@ -50,6 +52,25 @@ class SettingsPage extends StatelessWidget {
     ),
   ];
 
+  /// In this order: follow the device first, then the two fixed looks.
+  static const _themeModes = [
+    AppSegment(
+      value: ThemeMode.system,
+      label: SettingsStrings.themeSystem,
+      icon: Icons.brightness_auto,
+    ),
+    AppSegment(
+      value: ThemeMode.dark,
+      label: SettingsStrings.themeDark,
+      icon: Icons.dark_mode,
+    ),
+    AppSegment(
+      value: ThemeMode.light,
+      label: SettingsStrings.themeLight,
+      icon: Icons.light_mode,
+    ),
+  ];
+
   static bool _value(ScanSettings s, SettingKey key) => switch (key) {
     SettingKey.includeSystemApps => s.includeSystemApps,
     SettingKey.detectOtherFrameworks => s.detectOtherFrameworks,
@@ -63,6 +84,9 @@ class SettingsPage extends StatelessWidget {
     final c = context.colors;
     final settings = context.select<SettingsBloc, ScanSettings>(
       (b) => b.state.settings,
+    );
+    final themeMode = context.select<ThemeModeBloc, ThemeMode>(
+      (b) => b.state.mode,
     );
     return Scaffold(
       appBar: const AppTopBar(title: SettingsStrings.title),
@@ -81,6 +105,15 @@ class SettingsPage extends StatelessWidget {
           const SectionOverline(SettingsStrings.notifications),
           SizedBox(height: AppSpacing.sm),
           _Group(rows: _notifications, settings: settings),
+          SizedBox(height: AppSpacing.x2l),
+          const SectionOverline(SettingsStrings.appearance),
+          SizedBox(height: AppSpacing.sm),
+          AppSegmentedControl<ThemeMode>(
+            segments: _themeModes,
+            selected: themeMode,
+            onChanged: (mode) =>
+                context.read<ThemeModeBloc>().add(ThemeModeChanged(mode)),
+          ),
           SizedBox(height: AppSpacing.lg),
           FutureBuilder<PackageInfo>(
             future: PackageInfo.fromPlatform(),
