@@ -12,9 +12,15 @@ errors, logging, optional Sentry, secure + preference storage, an HTTP client,
 go_router and a light/dark design system (tokens + widgets + dialogs +
 snackbars). Screens follow the Flutter Scope design in `Style&Guide.figcraft`
 (pages "Flutter Scope · Light/Dark Screens"); their copy is English, as in the
-design. Data comes from a **fake repository** for now — there is no native
-detection and no backend; `registerAppsFeature` is where a real
-`AppScanRepository` goes. The app has no accounts or sign in.
+design. On Android the app reads the apps really installed: `MainActivity`
+(Kotlin, `android/app/src/main/kotlin/…`) lists them and reports facts about
+each APK over a method channel (`com.flutter.scope.app/scanner`), and
+`AppClassifier` (pure Dart, `features/apps/data`) decides what each was built
+with. Everywhere else, and in tests, `FakeAppScanRepository` scans a pretend
+device; `registerAppsFeature` picks one by `Platform.isAndroid`. The Dart
+version is read from `libflutter.so`; the Flutter version comes from
+`flutter_versions.dart` and must get a line for each new stable. iOS cannot
+list other apps. The app has no accounts or sign in.
 
 No flavors: one `lib/main.dart`, optional config via `--dart-define`
 (`API_BASE_URL`, `SENTRY_DSN`) or `--dart-define-from-file=.env.json`.
