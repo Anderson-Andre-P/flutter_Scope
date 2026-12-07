@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_scope/core/constants/keys/storage_keys.dart';
 import 'package:flutter_scope/core/storage/prefs/preferences_storage.dart';
 import 'package:flutter_scope/features/apps/data/app_classifier.dart';
@@ -58,6 +60,15 @@ class _Platform implements AppScannerPlatform {
   Future<List<InstalledApp>> listApps({required bool includeSystem}) async {
     includeSystemAsked = includeSystem;
     return apps;
+  }
+
+  final iconBytes = <String, Uint8List>{};
+  Object? iconError;
+
+  @override
+  Future<Uint8List?> icon(String packageName) async {
+    if (iconError != null) throw iconError!;
+    return iconBytes[packageName];
   }
 
   @override
@@ -347,6 +358,18 @@ void main() {
     test('a result that cannot be read means scan again', () async {
       await prefs.setString(StorageKeys.scanResult, '{not json');
       expect(await repo(_Platform(apps, facts)).apps(), isEmpty);
+    });
+
+    test('an icon comes from the platform', () async {
+      final p = _Platform(apps, facts)
+        ..iconBytes['com.nu.production'] = Uint8List.fromList([9, 8, 7]);
+      expect(await repo(p).icon('com.nu.production'), [9, 8, 7]);
+      expect(await repo(p).icon('com.discord'), isNull);
+    });
+
+    test('an icon the platform cannot draw is simply missing', () async {
+      final p = _Platform(apps, facts)..iconError = Exception('no icon');
+      expect(await repo(p).icon('com.nu.production'), isNull);
     });
 
     test('permission is the in-app consent', () async {

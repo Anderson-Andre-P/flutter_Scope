@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,12 +41,7 @@ class AppDetailPage extends StatelessWidget {
           onPressed: () => AppBottomSheet.show<void>(
             context,
             title: AppsStrings.shareTitle(),
-            child: shareSheetBuilder(
-              ShareSheetContent(
-                onCopied: () =>
-                    AppSnackbar.success(context, AppsStrings.copied),
-              ),
-            ),
+            child: shareSheetBuilder(const ShareSheetContent()),
           ),
         ),
         SizedBox(width: AppSpacing.lg),
@@ -112,7 +106,7 @@ class _Content extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacing.md),
           child: Row(
             children: [
-              AppInitial(app.initial, size: AppSizes.avatarLg),
+              AppIcon(app, size: AppSizes.avatarLg),
               SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -450,11 +444,7 @@ class _BannerTag extends StatelessWidget {
 /// Content of the share sheet: the three export formats, Share and Cancel.
 /// Needs an [ExportBloc] above it.
 class ShareSheetContent extends StatelessWidget {
-  const ShareSheetContent({super.key, required this.onCopied});
-
-  /// Runs once the list is on the clipboard and the sheet is closed; it
-  /// belongs to the page, whose context outlives the sheet.
-  final VoidCallback onCopied;
+  const ShareSheetContent({super.key});
 
   static const _formats = [
     (ExportFormat.csv, AppsStrings.formatCsv, AppsStrings.formatCsvHint),
@@ -464,55 +454,59 @@ class ShareSheetContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocConsumer<ExportBloc, ExportState>(
-    listenWhen: (previous, current) => current.content != null,
-    listener: (context, state) async {
-      final navigator = Navigator.of(context);
-      await Clipboard.setData(ClipboardData(text: state.content ?? ''));
-      navigator.pop();
-      onCopied();
+    listenWhen: (previous, current) => previous.status != current.status,
+    listener: (context, state) {
+      if (state.status == ExportStatus.shared) Navigator.of(context).pop();
+      if (state.status == ExportStatus.failure) {
+        AppSnackbar.error(context, AppsStrings.shareFailed);
+      }
     },
-    builder: (context, state) => Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          AppsStrings.shareMessage(state.flutterCount),
-          style: AppTypography.bodySmall.copyWith(
-            color: context.colors.textMuted,
+    builder: (context, state) {
+      final sharing = state.status == ExportStatus.sharing;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            AppsStrings.shareMessage(state.flutterCount),
+            style: AppTypography.bodySmall.copyWith(
+              color: context.colors.textMuted,
+            ),
           ),
-        ),
-        SizedBox(height: AppSpacing.lg),
-        Row(
-          children: [
-            for (final (format, label, hint) in _formats) ...[
-              Expanded(
-                child: _FormatTile(
-                  label: label,
-                  hint: hint,
-                  selected: state.format == format,
-                  onTap: () => context.read<ExportBloc>().add(
-                    ExportFormatChanged(format),
+          SizedBox(height: AppSpacing.lg),
+          Row(
+            children: [
+              for (final (format, label, hint) in _formats) ...[
+                Expanded(
+                  child: _FormatTile(
+                    label: label,
+                    hint: hint,
+                    selected: state.format == format,
+                    onTap: () => context.read<ExportBloc>().add(
+                      ExportFormatChanged(format),
+                    ),
                   ),
                 ),
-              ),
-              if (format != ExportFormat.text) SizedBox(width: AppSpacing.sm),
+                if (format != ExportFormat.text) SizedBox(width: AppSpacing.sm),
+              ],
             ],
-          ],
-        ),
-        SizedBox(height: AppSpacing.lg),
-        AppButton(
-          label: AppsStrings.share,
-          onPressed: () =>
-              context.read<ExportBloc>().add(const ExportSubmitted()),
-        ),
-        SizedBox(height: AppSpacing.sm),
-        AppButton(
-          label: AppsStrings.cancel,
-          variant: AppButtonVariant.secondary,
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ],
-    ),
+          ),
+          SizedBox(height: AppSpacing.lg),
+          AppButton(
+            label: AppsStrings.share,
+            loading: sharing,
+            onPressed: () =>
+                context.read<ExportBloc>().add(const ExportSubmitted()),
+          ),
+          SizedBox(height: AppSpacing.sm),
+          AppButton(
+            label: AppsStrings.cancel,
+            variant: AppButtonVariant.secondary,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      );
+    },
   );
 }
 

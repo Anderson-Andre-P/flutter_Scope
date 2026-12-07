@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_scope/features/apps/application/apps_bloc.dart';
 import 'package:flutter_scope/features/apps/domain/entities/app_details.dart';
@@ -8,6 +10,7 @@ import 'package:flutter_scope/features/apps/domain/repositories/app_scan_reposit
 import 'package:flutter_scope/features/apps/domain/usecases/get_apps.dart';
 import 'package:flutter_scope/features/apps/domain/usecases/get_permission.dart';
 import 'package:flutter_scope/features/apps/domain/usecases/request_permission.dart';
+import 'package:flutter_scope/features/apps/domain/usecases/scan_apps.dart';
 import 'package:flutter_scope/features/apps/presentation/apps_strings.dart';
 import 'package:flutter_scope/features/apps/presentation/pages/apps_page.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,6 +37,9 @@ class _NeverScanned implements AppScanRepository {
 
   @override
   Future<Insights> insights() => throw UnimplementedError();
+
+  @override
+  Future<Uint8List?> icon(String id) async => null;
 }
 
 void main() {
@@ -51,6 +57,7 @@ void main() {
           GetPermission(repo),
           RequestPermission(repo),
           GetApps(repo),
+          ScanApps(repo),
         )..add(const AppsStarted()),
         child: AppsPage(onScan: () => scans++, onOpenApp: (_) {}),
       ),

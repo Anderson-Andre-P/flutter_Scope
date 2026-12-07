@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_tokens.dart';
@@ -5,6 +8,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_tag.dart';
+import '../../application/app_icons_bloc.dart';
 import '../../domain/entities/framework.dart';
 import '../../domain/entities/scanned_app.dart';
 import '../apps_strings.dart';
@@ -32,6 +36,60 @@ class AppInitial extends StatelessWidget {
         initial,
         style: AppTypography.heading.copyWith(color: c.primary),
       ),
+    );
+  }
+}
+
+/// An app's launcher icon, or its first letter while the icon loads and when
+/// the app has none. Asks [AppIconsBloc] for the icon when it first shows.
+class AppIcon extends StatefulWidget {
+  const AppIcon(this.app, {super.key, this.size});
+
+  final ScannedApp app;
+  final double? size;
+
+  @override
+  State<AppIcon> createState() => _AppIconState();
+}
+
+class _AppIconState extends State<AppIcon> {
+  @override
+  void initState() {
+    super.initState();
+    _request();
+  }
+
+  // A list reuses the widget at a position when the filter or the search
+  // changes what is there, so the icon follows the app, not the widget.
+  @override
+  void didUpdateWidget(AppIcon oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.app.id != widget.app.id) _request();
+  }
+
+  void _request() =>
+      context.read<AppIconsBloc>().add(AppIconRequested(widget.app.id));
+
+  @override
+  Widget build(BuildContext context) {
+    final side = widget.size ?? AppSizes.avatarXl;
+    return BlocSelector<AppIconsBloc, AppIconsState, Uint8List?>(
+      selector: (state) => state.icons[widget.app.id],
+      builder: (context, bytes) => bytes == null
+          ? AppInitial(widget.app.initial, size: side)
+          : ClipRRect(
+              borderRadius: AppRadius.brMd,
+              child: Image.memory(
+                bytes,
+                width: side,
+                height: side,
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.medium,
+                // The name next to it says which app this is.
+                excludeFromSemantics: true,
+                gaplessPlayback: true,
+              ),
+            ),
     );
   }
 }
@@ -71,7 +129,7 @@ class AppTile extends StatelessWidget {
       padding: EdgeInsets.all(AppSpacing.md),
       child: Row(
         children: [
-          AppInitial(app.initial),
+          AppIcon(app),
           SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(

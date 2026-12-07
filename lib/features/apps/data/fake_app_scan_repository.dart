@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../../../core/constants/keys/storage_keys.dart';
 import '../../../core/storage/prefs/preferences_storage.dart';
 import '../domain/entities/app_details.dart';
@@ -75,4 +77,8 @@ class FakeAppScanRepository implements AppScanRepository {
     await Future<void>.delayed(latency);
     return FakeAppCatalog.insights(FakeAppCatalog.apps);
   }
+
+  /// The pretend apps have no icons: the list shows their first letter.
+  @override
+  Future<Uint8List?> icon(String id) async => null;
 }

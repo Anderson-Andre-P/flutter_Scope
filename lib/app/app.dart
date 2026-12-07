@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/di/injection_container.dart';
+import '../features/apps/application/app_icons_bloc.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/app_tokens.dart';
 import '../core/theme/mode/theme_mode_bloc.dart';
@@ -19,7 +20,10 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
-    providers: [BlocProvider<ThemeModeBloc>.value(value: sl<ThemeModeBloc>())],
+    providers: [
+      BlocProvider<ThemeModeBloc>.value(value: sl<ThemeModeBloc>()),
+      BlocProvider<AppIconsBloc>.value(value: sl<AppIconsBloc>()),
+    ],
     // Above MaterialApp, so the themes are built with sizes for this screen;
     // a new size rebuilds them.
     child: ScreenUtilPlusInit(

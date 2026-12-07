@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../entities/app_details.dart';
 import '../entities/insights.dart';
 import '../entities/scan.dart';
@@ -21,4 +23,8 @@ abstract interface class AppScanRepository {
   Future<AppDetails> details(String id);
 
   Future<Insights> insights();
+
+  /// The app's icon as PNG bytes, or `null` when there is none (an icon is
+  /// decoration: failing to get one is not an error).
+  Future<Uint8List?> icon(String id);
 }

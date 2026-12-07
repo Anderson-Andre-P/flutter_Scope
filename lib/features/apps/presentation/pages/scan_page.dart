@@ -85,7 +85,7 @@ class ScanPage extends StatelessWidget {
             for (final app
                 in progress?.found.reversed.toList() ??
                     const <ScannedApp>[]) ...[
-              AppTile(app: app, onTap: () {}),
+              AppTile(key: ValueKey(app.id), app: app, onTap: () {}),
               SizedBox(height: AppSpacing.md),
             ],
           ],

@@ -4,6 +4,7 @@ import 'package:flutter_scope/features/apps/data/fake_app_scan_repository.dart';
 import 'package:flutter_scope/features/apps/domain/usecases/get_apps.dart';
 import 'package:flutter_scope/features/apps/domain/usecases/get_permission.dart';
 import 'package:flutter_scope/features/apps/domain/usecases/request_permission.dart';
+import 'package:flutter_scope/features/apps/domain/usecases/scan_apps.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,7 +15,12 @@ Future<AppsBloc> _bloc() async {
     latency: Duration.zero,
     stepDelay: Duration.zero,
   );
-  return AppsBloc(GetPermission(repo), RequestPermission(repo), GetApps(repo));
+  return AppsBloc(
+    GetPermission(repo),
+    RequestPermission(repo),
+    GetApps(repo),
+    ScanApps(repo),
+  );
 }
 
 Future<void> _settle() =>
@@ -75,6 +81,7 @@ void main() {
       GetPermission(repo),
       RequestPermission(repo),
       GetApps(repo),
+      ScanApps(repo),
     )..add(const AppsStarted());
     await _settle();
     expect(second.state.status, AppsStatus.ready);

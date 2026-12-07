@@ -81,6 +81,9 @@ abstract interface class AppScannerPlatform {
   Future<List<InstalledApp>> listApps({required bool includeSystem});
 
   Future<ApkFacts> inspect(String packageName);
+
+  /// The launcher icon as PNG bytes; `null` when the app has none.
+  Future<Uint8List?> icon(String packageName);
 }
 
 /// Talks to `MainActivity` over a method channel (Android only).
@@ -110,4 +113,8 @@ class MethodChannelAppScanner implements AppScannerPlatform {
     });
     return ApkFacts.fromMap(map ?? const {});
   }
+
+  @override
+  Future<Uint8List?> icon(String packageName) =>
+      _channel.invokeMethod<Uint8List>('icon', {'package': packageName});
 }

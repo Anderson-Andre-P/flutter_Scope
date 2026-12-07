@@ -48,6 +48,7 @@ abstract final class AppsStrings {
   static const loadFailedTitle = 'Could not load your apps';
   static const loadFailedMessage = 'Something went wrong. Try again.';
   static const retry = 'Try again';
+  static const refreshFailed = 'Could not refresh the list. Try again.';
 
   // Scanning
   static const scanningTitle = 'Scanning';
@@ -98,7 +99,7 @@ abstract final class AppsStrings {
   static const formatText = 'Text';
   static const formatTextHint = 'Plain list';
   static const cancel = 'Cancel';
-  static const copied = 'List copied to the clipboard';
+  static const shareFailed = 'Could not open the share sheet. Try again.';
 
   // Navigation
   static const tabApps = 'Apps';

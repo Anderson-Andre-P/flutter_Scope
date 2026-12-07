@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import '../../../core/constants/keys/storage_keys.dart';
 import '../../../core/storage/prefs/preferences_storage.dart';
@@ -98,6 +99,16 @@ class NativeAppScanRepository implements AppScanRepository {
 
   @override
   Future<Insights> insights() async => AppInspectionMapper.toInsights(_load());
+
+  @override
+  Future<Uint8List?> icon(String id) async {
+    try {
+      return await _platform.icon(id);
+    } on Exception {
+      // An app without an icon shows its first letter instead.
+      return null;
+    }
+  }
 
   bool _flag(String key, bool fallback) => switch (_prefs.getString(key)) {
     'true' => true,
