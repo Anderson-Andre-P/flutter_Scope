@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_scope/core/theme/app_tokens.dart';
 import 'package:flutter_scope/core/widgets/app_bottom_nav.dart';
 import 'package:flutter_scope/core/widgets/app_check_chip.dart';
@@ -112,5 +113,29 @@ void main() {
     );
     await t.tap(find.byTooltip('Scan again'));
     expect(pressed, isTrue);
+  });
+
+  testBothThemes('AppSummaryTile keeps a long label whole in a narrow card', (
+    t,
+    dark,
+  ) async {
+    usePhoneScreen(t);
+    await pumpApp(
+      t,
+      const SizedBox(
+        width: 150,
+        child: AppSummaryTile(
+          label: 'Unique packages',
+          value: '19',
+          caption: 'across 5 apps',
+          progress: .4,
+        ),
+      ),
+      dark: dark,
+    );
+    final label = t.renderObject<RenderParagraph>(find.text('UNIQUE PACKAGES'));
+    // Shrunk to fit, not cut with an ellipsis.
+    expect(label.didExceedMaxLines, isFalse);
+    expect(t.takeException(), isNull);
   });
 }

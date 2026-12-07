@@ -48,12 +48,16 @@ class AppSummaryTile extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    label.toUpperCase(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.overlineRegular.copyWith(
-                      color: c.textMuted,
+                  // Shrinks a long label to fit the card instead of cutting it.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      label.toUpperCase(),
+                      maxLines: 1,
+                      style: AppTypography.overlineRegular.copyWith(
+                        color: c.textMuted,
+                      ),
                     ),
                   ),
                 ),
