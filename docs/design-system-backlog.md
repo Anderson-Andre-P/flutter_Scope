@@ -49,6 +49,9 @@ criar componentes novos.
   dois); `success` sobre `successSubtle` (claro, 4,07). Ícones e bordas
   (3:1): `alert` sólido sobre `card` (claro, 2,28) e `borderStrong` sobre
   `card` (1,28 claro, 1,68 escuro), que é a borda dos campos.
+  **Atualização (07/12/2026):** o tema escuro do Flutter Scope usa a paleta
+  da página "Flutter Scope · Dark Screens" e atinge AA em todos os pares;
+  `knownLow` do escuro ficou vazio. Só o claro mantém a lista.
   **Decidido em 11/11/2026:** por enquanto a paleta fica igual ao design,
   sem exigir AA em tudo. Os pares seguem em `knownLow`, e o teste continua
   barrando qualquer par novo abaixo do AA.

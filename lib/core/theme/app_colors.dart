@@ -10,6 +10,8 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.primaryHover,
     required this.primarySubtle,
     required this.onPrimary,
+    required this.primarySolid,
+    required this.onPrimarySolid,
     required this.screen,
     required this.card,
     required this.field,
@@ -49,6 +51,14 @@ class AppColors extends ThemeExtension<AppColors> {
 
   /// Text and icons on solid primary.
   final Color onPrimary;
+
+  /// A solid blue that carries white text in both themes: the detection
+  /// card of App details. [primary] is tuned as text on dark surfaces and,
+  /// there, is too light for white to read on.
+  final Color primarySolid;
+
+  /// Text and icons on [primarySolid]: white in both themes.
+  final Color onPrimarySolid;
 
   /// Screen background.
   final Color screen;
@@ -134,6 +144,8 @@ class AppColors extends ThemeExtension<AppColors> {
     primaryHover: Color(0xFF00379A),
     primarySubtle: Color(0xFFEDF3FE),
     onPrimary: Color(0xFFFFFFFF),
+    primarySolid: Color(0xFF004AC6),
+    onPrimarySolid: Color(0xFFFFFFFF),
     screen: Color(0xFFF7F9FB),
     card: Color(0xFFFFFFFF),
     field: Color(0xFFFBFCFE),
@@ -162,29 +174,38 @@ class AppColors extends ThemeExtension<AppColors> {
     inverseLink: Color(0xFF7FA6F2),
   );
 
+  /// The Flutter Scope dark look, read from the "Flutter Scope · Dark
+  /// Screens" page of the design: surfaces, lines and text are its own.
+  /// The design's orange alert (B24A08) is 1.42:1 on its own warning
+  /// background, so alert uses its amber text colour instead. The primary
+  /// blue stays the accessible one (5B92F0 reaches 4.5:1 as text
+  /// on the cards; the design's solid 2B6BE2 does not), and its tint is the
+  /// design's 1B2F52 darkened just enough to keep that ratio.
   static const dark = AppColors(
     primary: Color(0xFF5B92F0),
     primaryHover: Color(0xFF7BA8F5),
-    primarySubtle: Color(0xFF16294A),
-    onPrimary: Color(0xFF08122A),
-    screen: Color(0xFF0E1626),
-    card: Color(0xFF16213A),
-    field: Color(0xFF1B2740),
-    raised: Color(0xFF22304E),
-    sunken: Color(0xFF0A111F),
-    textPrimary: Color(0xFFF2F5FA),
-    textSecondary: Color(0xFFAEBACD),
-    textMuted: Color(0xFF7C8AA3),
-    textDisabled: Color(0xFF55627A),
+    primarySubtle: Color(0xFF192B4D),
+    onPrimary: Color(0xFF0D1218),
+    primarySolid: Color(0xFF2B6BE2),
+    onPrimarySolid: Color(0xFFFFFFFF),
+    screen: Color(0xFF0D1218),
+    card: Color(0xFF151B25),
+    field: Color(0xFF151B25),
+    raised: Color(0xFF151B25),
+    sunken: Color(0xFF222C3A),
+    textPrimary: Color(0xFFD8DEE8),
+    textSecondary: Color(0xFFA6B0C1),
+    textMuted: Color(0xFF9099A8),
+    textDisabled: Color(0xFF4F5D73),
     link: Color(0xFF8FB7F5),
-    border: Color(0xFF263450),
-    borderStrong: Color(0xFF33456B),
+    border: Color(0xFF222C3A),
+    borderStrong: Color(0xFF627086),
     focus: Color(0xFF5B92F0),
-    success: Color(0xFF3FBF8C),
-    successSubtle: Color(0xFF12301F),
-    alert: Color(0xFFF0B54B),
-    alertSubtle: Color(0xFF3A2A12),
-    alertText: Color(0xFFF0B54B),
+    success: Color(0xFF66EBBC),
+    successSubtle: Color(0xFF204432),
+    alert: Color(0xFFEEC463),
+    alertSubtle: Color(0xFF635121),
+    alertText: Color(0xFFEEC463),
     danger: Color(0xFFF27A7A),
     dangerSubtle: Color(0xFF3A1A1C),
     info: Color(0xFF5FC6DE),
@@ -201,6 +222,8 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? primaryHover,
     Color? primarySubtle,
     Color? onPrimary,
+    Color? primarySolid,
+    Color? onPrimarySolid,
     Color? screen,
     Color? card,
     Color? field,
@@ -232,6 +255,8 @@ class AppColors extends ThemeExtension<AppColors> {
     primaryHover: primaryHover ?? this.primaryHover,
     primarySubtle: primarySubtle ?? this.primarySubtle,
     onPrimary: onPrimary ?? this.onPrimary,
+    primarySolid: primarySolid ?? this.primarySolid,
+    onPrimarySolid: onPrimarySolid ?? this.onPrimarySolid,
     screen: screen ?? this.screen,
     card: card ?? this.card,
     field: field ?? this.field,
@@ -268,6 +293,8 @@ class AppColors extends ThemeExtension<AppColors> {
       primaryHover: Color.lerp(primaryHover, other.primaryHover, t)!,
       primarySubtle: Color.lerp(primarySubtle, other.primarySubtle, t)!,
       onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
+      primarySolid: Color.lerp(primarySolid, other.primarySolid, t)!,
+      onPrimarySolid: Color.lerp(onPrimarySolid, other.onPrimarySolid, t)!,
       screen: Color.lerp(screen, other.screen, t)!,
       card: Color.lerp(card, other.card, t)!,
       field: Color.lerp(field, other.field, t)!,

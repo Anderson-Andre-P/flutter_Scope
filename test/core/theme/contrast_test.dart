@@ -30,6 +30,8 @@ void main() {
     'textSecondary': c.textSecondary,
     'textMuted': c.textMuted,
     'onPrimary': c.onPrimary,
+    'primarySolid': c.primarySolid,
+    'onPrimarySolid': c.onPrimarySolid,
     'primary': c.primary,
     'primarySubtle': c.primarySubtle,
     'link': c.link,
@@ -62,6 +64,7 @@ void main() {
     ('textMuted', 'field'),
     ('textMuted', 'primarySubtle'),
     ('onPrimary', 'primary'),
+    ('onPrimarySolid', 'primarySolid'),
     ('onPrimary', 'success'),
     ('link', 'card'),
     ('primary', 'card'),
@@ -102,11 +105,8 @@ void main() {
       ('alert', 'alertSubtle'),
       ('borderStrong', 'card'),
     },
-    'dark': {
-      ('textMuted', 'field'),
-      ('textMuted', 'primarySubtle'),
-      ('borderStrong', 'card'),
-    },
+    // The Flutter Scope dark palette reaches AA on every pair.
+    'dark': <_Pair>{},
   };
 
   for (final (name, palette) in [

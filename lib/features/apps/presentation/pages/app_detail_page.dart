@@ -158,12 +158,12 @@ class _Content extends StatelessWidget {
   List<Widget> _overview(BuildContext context) {
     final c = context.colors;
     final flutter = details.app.isFlutter;
-    final onBanner = flutter ? c.onPrimary : c.textPrimary;
+    final onBanner = flutter ? c.onPrimarySolid : c.textPrimary;
     return [
       Container(
         padding: EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
-          color: flutter ? c.primary : c.card,
+          color: flutter ? c.primarySolid : c.card,
           borderRadius: AppRadius.brLg,
           border: flutter ? null : Border.all(color: c.border),
         ),
@@ -177,7 +177,7 @@ class _Content extends StatelessWidget {
                   height: AppSizes.avatarMd,
                   decoration: BoxDecoration(
                     color: flutter
-                        ? c.onPrimary.withValues(alpha: .2)
+                        ? c.onPrimarySolid.withValues(alpha: .2)
                         : c.sunken,
                     shape: BoxShape.circle,
                   ),
@@ -192,7 +192,7 @@ class _Content extends StatelessWidget {
                   AppsStrings.detectionResult.toUpperCase(),
                   style: AppTypography.overlineRegular.copyWith(
                     color: flutter
-                        ? c.onPrimary.withValues(alpha: .8)
+                        ? c.onPrimarySolid.withValues(alpha: .8)
                         : c.textMuted,
                   ),
                 ),
@@ -207,7 +207,7 @@ class _Content extends StatelessWidget {
             Text(
               details.summary,
               style: AppTypography.bodySmall.copyWith(
-                color: flutter ? c.onPrimary : c.textSecondary,
+                color: flutter ? c.onPrimarySolid : c.textSecondary,
               ),
             ),
             SizedBox(height: AppSpacing.sm),
@@ -430,12 +430,12 @@ class _BannerTag extends StatelessWidget {
         vertical: AppSpacing.xs,
       ),
       decoration: BoxDecoration(
-        color: c.onPrimary.withValues(alpha: .2),
+        color: c.onPrimarySolid.withValues(alpha: .2),
         borderRadius: AppRadius.brFull,
       ),
       child: Text(
         label,
-        style: AppTypography.microBold.copyWith(color: c.onPrimary),
+        style: AppTypography.microBold.copyWith(color: c.onPrimarySolid),
       ),
     );
   }

@@ -16,12 +16,20 @@ void main() {
       expect(c.danger, const Color(0xFFC81E1E));
     });
 
-    test('dark uses the dark design-system values', () {
+    test('dark uses the Flutter Scope dark design values', () {
       final c = AppTheme.dark().extension<AppColors>()!;
+      // Surfaces, lines and text: "Flutter Scope · Dark Screens".
+      expect(c.screen, const Color(0xFF0D1218));
+      expect(c.card, const Color(0xFF151B25));
+      expect(c.border, const Color(0xFF222C3A));
+      expect(c.textPrimary, const Color(0xFFD8DEE8));
+      expect(c.textMuted, const Color(0xFF9099A8));
+      expect(c.success, const Color(0xFF66EBBC));
+      expect(c.successSubtle, const Color(0xFF204432));
+      expect(c.alertSubtle, const Color(0xFF635121));
+      // The accessible primary, not the design's 2B6BE2 (3.5:1 on a card).
       expect(c.primary, const Color(0xFF5B92F0));
-      expect(c.screen, const Color(0xFF0E1626));
-      expect(c.card, const Color(0xFF16213A));
-      expect(c.onPrimary, const Color(0xFF08122A));
+      expect(c.onPrimary, const Color(0xFF0D1218));
     });
 
     test('lerp at 1 reaches the target palette', () {
@@ -78,6 +86,6 @@ void main() {
         ),
       ),
     );
-    expect(card, const Color(0xFF16213A));
+    expect(card, const Color(0xFF151B25));
   });
 }

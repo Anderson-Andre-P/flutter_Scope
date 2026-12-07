@@ -1,15 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_scope/app/app.dart';
 import 'package:flutter_scope/app/navigation/app_router.dart';
 import 'package:flutter_scope/core/config/env_config.dart';
 import 'package:flutter_scope/core/di/injection_container.dart';
 import 'package:flutter_scope/core/share/share_service.dart';
 import 'package:flutter_scope/core/storage/prefs/preferences_storage.dart';
+import 'package:flutter_scope/core/theme/mode/theme_mode_bloc.dart';
 import 'package:flutter_scope/features/apps/data/fake_app_scan_repository.dart';
 import 'package:flutter_scope/features/apps/domain/entities/insights.dart';
 import 'package:flutter_scope/features/apps/domain/entities/scan.dart';
 import 'package:flutter_scope/features/apps/domain/repositories/app_scan_repository.dart';
 import 'package:flutter_scope/core/widgets/app_button.dart';
+import 'package:flutter_scope/core/widgets/app_pill_bottom_nav.dart';
 import 'package:flutter_scope/features/apps/presentation/apps_strings.dart';
 import 'package:flutter_scope/features/apps/presentation/pages/apps_page.dart';
 import 'package:flutter_scope/features/settings/presentation/settings_strings.dart';
@@ -17,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/theme/contrast_test.dart' show contrast;
 import '../helpers/phone_screen.dart';
 
 class _RecordingShare implements ShareService {
@@ -111,6 +114,8 @@ Future<void> _start(
         ),
       );
   }
+  // As main() does: apply the saved theme mode before the first frame.
+  sl<ThemeModeBloc>().add(const ThemeModeStarted());
   usePhoneScreen(tester);
   await tester.pumpWidget(App(router: AppRouter.create()));
   await tester.pumpAndSettle(const Duration(seconds: 1));
@@ -318,6 +323,12 @@ void main() {
     await t.pumpAndSettle();
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('scan_include_system_apps'), 'true');
+    // The footer is the last thing on the page, below the appearance selector.
+    await t.scrollUntilVisible(
+      find.textContaining('Flutter Scope 1.0.0'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('Flutter Scope 1.0.0'), findsOneWidget);
   });
 
@@ -393,5 +404,172 @@ void main() {
       await t.pumpAndSettle();
       expect(repo.insightsLoads, 2);
     });
+  });
+
+  group('theme', () {
+    Brightness brightness(WidgetTester t) =>
+        Theme.of(t.element(find.byType(AppPillBottomNav))).brightness;
+
+    /// Opens Settings and scrolls to the appearance selector, which sits
+    /// below the scanning and notification switches.
+    Future<void> openSettings(WidgetTester t) async {
+      await t.tap(find.byIcon(Icons.settings));
+      await t.pumpAndSettle();
+    }
+
+    Future<void> showSelector(WidgetTester t) async {
+      await openSettings(t);
+      await t.scrollUntilVisible(
+        find.text(SettingsStrings.themeLight),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+    }
+
+    testWidgets('Settings offers System, Dark and Light, in that order', (
+      t,
+    ) async {
+      await _start(t, prefs: {'scan_permission': 'granted'});
+      await showSelector(t);
+      expect(
+        find.text(SettingsStrings.appearance.toUpperCase()),
+        findsOneWidget,
+      );
+      final x = [
+        for (final label in [
+          SettingsStrings.themeSystem,
+          SettingsStrings.themeDark,
+          SettingsStrings.themeLight,
+        ])
+          t.getCenter(find.text(label)).dx,
+      ];
+      expect(x, orderedEquals([...x]..sort()));
+    });
+
+    testWidgets('choosing Dark turns the app dark and remembers it', (t) async {
+      await _start(t, prefs: {'scan_permission': 'granted'});
+      await showSelector(t);
+      await t.tap(find.text(SettingsStrings.themeDark));
+      await t.pumpAndSettle();
+      expect(brightness(t), Brightness.dark);
+      expect(
+        (await SharedPreferences.getInstance()).getString('theme_mode'),
+        'dark',
+      );
+    });
+
+    testWidgets('choosing Light turns it back', (t) async {
+      await _start(
+        t,
+        prefs: {'scan_permission': 'granted'},
+        brightness: Brightness.dark,
+      );
+      expect(brightness(t), Brightness.dark);
+      await showSelector(t);
+      await t.tap(find.text(SettingsStrings.themeLight));
+      await t.pumpAndSettle();
+      expect(brightness(t), Brightness.light);
+      expect(
+        (await SharedPreferences.getInstance()).getString('theme_mode'),
+        'light',
+      );
+    });
+
+    testWidgets('System follows the device, and keeps following it', (t) async {
+      t.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+      addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
+      await _start(
+        t,
+        prefs: {'scan_permission': 'granted', 'theme_mode': 'light'},
+      );
+      expect(brightness(t), Brightness.light);
+
+      await showSelector(t);
+      await t.tap(find.text(SettingsStrings.themeSystem));
+      await t.pumpAndSettle();
+      expect(brightness(t), Brightness.dark);
+
+      t.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+      await t.pumpAndSettle();
+      expect(brightness(t), Brightness.light);
+    });
+
+    testWidgets('the saved choice is applied when the app starts', (t) async {
+      await _start(
+        t,
+        prefs: {'scan_permission': 'granted'},
+        brightness: Brightness.dark,
+      );
+      expect(brightness(t), Brightness.dark);
+      await showSelector(t);
+      // The selector shows the saved choice as the selected one.
+      final dark = t.widget<Text>(find.text(SettingsStrings.themeDark));
+      final light = t.widget<Text>(find.text(SettingsStrings.themeLight));
+      expect(dark.style?.color, isNot(light.style?.color));
+    });
+
+    testWidgets('every tab is readable in the dark theme', (t) async {
+      await _start(
+        t,
+        prefs: {'scan_permission': 'granted'},
+        brightness: Brightness.dark,
+      );
+      for (final icon in [
+        Icons.show_chart,
+        Icons.settings,
+        Icons.format_list_bulleted,
+      ]) {
+        await t.tap(find.byIcon(icon));
+        await t.pumpAndSettle();
+        expect(brightness(t), Brightness.dark);
+        expect(t.takeException(), isNull);
+      }
+    });
+  });
+
+  group('detection banner', () {
+    // The blue card of App details: white text on a blue that holds it, in
+    // both themes (4.5:1 or better).
+    for (final (brightness, fill) in [
+      (Brightness.light, const Color(0xFF004AC6)),
+      (Brightness.dark, const Color(0xFF2B6BE2)),
+    ]) {
+      testWidgets('is white on blue in the ${brightness.name} theme', (
+        t,
+      ) async {
+        await _start(
+          t,
+          prefs: {'scan_permission': 'granted'},
+          brightness: brightness,
+        );
+        await t.tap(find.text('Nubank'));
+        await t.pumpAndSettle(const Duration(seconds: 1));
+
+        const white = Color(0xFFFFFFFF);
+        Color textColor(String text) =>
+            t.widget<Text>(find.text(text)).style!.color!;
+        // Title, summary and the "detection result" label.
+        expect(textColor('Built with Flutter'), white);
+        expect(textColor('Flutter 3.22.2 · Dart 3.4.3'), white);
+        expect(
+          textColor(AppsStrings.detectionResult.toUpperCase())
+              .withValues(alpha: 1),
+          white,
+        );
+
+        final card = t.widget<Container>(
+          find
+              .ancestor(
+                of: find.text('Built with Flutter'),
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        final background = (card.decoration! as BoxDecoration).color!;
+        expect(background, fill);
+        expect(contrast(white, background), greaterThanOrEqualTo(4.5));
+      });
+    }
   });
 }
