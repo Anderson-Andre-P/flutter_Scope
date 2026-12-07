@@ -14,12 +14,12 @@ Cor do badge: 004AC6
   <a href="https://www.linkedin.com/in/anderson-andre-pereira/">
     <img alt="Anderson André" src="https://img.shields.io/badge/-Anderson%20André-004AC6?style=for-the-badge&logo=Linkedin&logoColor=white" />
   </a>
+  <img alt="Repository size" src="https://img.shields.io/github/repo-size/Anderson-Andre-P/flutter_Scope?style=for-the-badge&label=Repo%20Size:&labelColor=004AC6&color=004AC6">
 </p>
 
 <p align="center">
   <img alt="Upload date" src="https://img.shields.io/badge/flutter__scope-07.12.26-004AC6?style=for-the-badge&labelColor=004AC6">
-  <img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-004AC6?style=for-the-badge&labelColor=004AC6&color=004AC6">
-  <img alt="Flutter 3.47 or later" src="https://img.shields.io/badge/flutter-3.47%2B-004AC6?style=for-the-badge&labelColor=004AC6&color=004AC6">
+  <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/Anderson-Andre-P/flutter_Scope?style=for-the-badge&label=last%20commit:&labelColor=004AC6&color=004AC6">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-004AC6?style=for-the-badge&labelColor=004AC6&color=004AC6">
 </p>
 
