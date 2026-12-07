@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_app_template/core/error/app_exception.dart';
-import 'package:flutter_app_template/core/storage/secure/secure_storage.dart';
+import 'package:flutter_scope/core/error/app_exception.dart';
+import 'package:flutter_scope/core/storage/secure/secure_storage.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

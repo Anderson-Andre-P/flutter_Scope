@@ -1,8 +1,8 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_app_template/core/constants/keys/storage_keys.dart';
-import 'package:flutter_app_template/core/storage/prefs/preferences_storage.dart';
-import 'package:flutter_app_template/core/theme/mode/theme_mode_bloc.dart';
+import 'package:flutter_scope/core/constants/keys/storage_keys.dart';
+import 'package:flutter_scope/core/storage/prefs/preferences_storage.dart';
+import 'package:flutter_scope/core/theme/mode/theme_mode_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

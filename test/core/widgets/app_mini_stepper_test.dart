@@ -1,5 +1,5 @@
-import 'package:flutter_app_template/core/theme/app_tokens.dart';
-import 'package:flutter_app_template/core/widgets/app_mini_stepper.dart';
+import 'package:flutter_scope/core/theme/app_tokens.dart';
+import 'package:flutter_scope/core/widgets/app_mini_stepper.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';

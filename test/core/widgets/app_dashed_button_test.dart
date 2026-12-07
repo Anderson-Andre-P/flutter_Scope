@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_app_template/core/theme/app_tokens.dart';
-import 'package:flutter_app_template/core/widgets/app_dashed_button.dart';
+import 'package:flutter_scope/core/theme/app_tokens.dart';
+import 'package:flutter_scope/core/widgets/app_dashed_button.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/pump_app.dart';
