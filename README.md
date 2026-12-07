@@ -9,18 +9,18 @@ Cor do badge: 004AC6
 
 <p align="center">
   <a href="https://github.com/Anderson-Andre-P/flutter_Scope">
-    <img alt="Made by Anderson André" src="docs/badges/github.svg" />
+    <img alt="Made by Anderson André" src="https://img.shields.io/badge/-Github-004AC6?style=for-the-badge&logo=Github&logoColor=white&link=https://github.com/Anderson-Andre-P" />
   </a>
   <a href="https://www.linkedin.com/in/anderson-andre-pereira/">
-    <img alt="Anderson André" src="docs/badges/linkedin.svg" />
+    <img alt="Anderson André" src="https://img.shields.io/badge/-Anderson%20André-004AC6?style=for-the-badge&logo=Linkedin&logoColor=white" />
   </a>
+  <img alt="Repository size" src="https://img.shields.io/github/repo-size/Anderson-Andre-P/flutter_Scope?style=for-the-badge&label=Repo%20Size:&labelColor=004AC6&color=004AC6">
 </p>
 
 <p align="center">
-  <img alt="Upload date" src="docs/badges/upload-date.svg">
-  <img alt="Platform: Android" src="docs/badges/platform.svg">
-  <img alt="Flutter 3.47 or later" src="docs/badges/flutter.svg">
-  <img alt="License" src="docs/badges/license.svg">
+  <img alt="Upload date" src="https://img.shields.io/badge/flutter__scope-07.12.26-004AC6?style=for-the-badge&labelColor=004AC6">
+  <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/Anderson-Andre-P/flutter_Scope?style=for-the-badge&label=last%20commit:&labelColor=004AC6&color=004AC6">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-004AC6?style=for-the-badge&labelColor=004AC6&color=004AC6">
 </p>
 
 <p align="center">
