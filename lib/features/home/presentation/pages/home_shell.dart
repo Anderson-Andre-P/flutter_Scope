@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/app_bottom_nav.dart';
+import '../../../../core/widgets/app_pill_bottom_nav.dart';
 import '../home_strings.dart';
 
-/// Signed-in area: the current tab plus the bottom navigation.
+/// The three tabs (Apps, Insights, Settings) and the bottom navigation.
 class HomeShell extends StatelessWidget {
   const HomeShell({
     super.key,
@@ -19,15 +20,19 @@ class HomeShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: child,
-    bottomNavigationBar: AppBottomNav(
+    bottomNavigationBar: AppPillBottomNav(
       currentIndex: currentIndex,
       onTap: onTabSelected,
       items: const [
-        AppBottomNavItem(icon: Icons.home_outlined, label: HomeStrings.tabHome),
         AppBottomNavItem(
-          icon: Icons.settings_outlined,
-          label: HomeStrings.tabSettings,
+          icon: Icons.format_list_bulleted,
+          label: HomeStrings.tabApps,
         ),
+        AppBottomNavItem(
+          icon: Icons.show_chart,
+          label: HomeStrings.tabInsights,
+        ),
+        AppBottomNavItem(icon: Icons.settings, label: HomeStrings.tabSettings),
       ],
     ),
   );

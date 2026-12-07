@@ -1,29 +1,22 @@
-/// User-facing copy of the settings feature (pt-BR).
+/// User-facing copy of the settings feature. English, as in the design.
 abstract final class SettingsStrings {
-  static const title = 'Configurações';
+  static const title = 'Settings';
 
-  static const personalData = 'Dados pessoais';
-  static const personalDataHint = 'Nome, e-mail e contato';
-  static const security = 'Segurança';
-  static const securityHint = 'Senha e biometria';
-  static const notifications = 'Notificações';
-  static const notificationsHint = 'Alertas e lembretes';
-  static const help = 'Ajuda';
-  static const helpHint = 'Fale com a gente';
-  static const comingSoon = 'Disponível em breve.';
+  static const scanning = 'Scanning';
+  static const includeSystem = 'Include system apps';
+  static const includeSystemHint = 'Also scan pre-installed apps';
+  static const detectOthers = 'Detect other frameworks';
+  static const detectOthersHint = 'React Native, Kotlin Multiplatform and more';
+  static const scanOnLaunch = 'Scan on launch';
+  static const scanOnLaunchHint = 'Refresh the list when you open the app';
 
-  static const appearance = 'Aparência';
-  static const themeSystem = 'Sistema';
-  static const themeLight = 'Claro';
-  static const themeDark = 'Escuro';
-  static const about = 'Sobre';
+  static const notifications = 'Notifications';
+  static const newFlutterApp = 'New Flutter app installed';
+  static const newFlutterAppHint = 'Tell me when a new Flutter app appears';
+  static const versionUpdates = 'Flutter version updates';
+  static const versionUpdatesHint = 'When an app moves to a newer Flutter';
 
-  static String version(String version, String build) =>
-      'Versão $version ($build)';
-
-  static const signOut = 'Sair da conta';
-  static const signOutTitle = 'Sair da conta?';
-  static const signOutMessage =
-      'Você vai precisar entrar de novo para continuar.';
-  static const signOutConfirm = 'Sair';
+  static String footer(String version) =>
+      'Apps are analyzed on-device and never uploaded. '
+      'Flutter Scope $version.';
 }
