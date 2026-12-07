@@ -11,6 +11,8 @@ import '../logging/debug_app_logger.dart';
 import '../network/api_client.dart';
 import '../storage/prefs/preferences_storage.dart';
 import '../storage/secure/secure_storage.dart';
+import '../share/share_plus_service.dart';
+import '../share/share_service.dart';
 import '../theme/mode/theme_mode_bloc.dart';
 
 /// The service locator. Only the composition root (this file, `lib/app` and
@@ -38,6 +40,7 @@ Future<void> setupDependencies(
     ..registerLazySingleton(
       () => ApiClient(client: sl(), config: sl(), storage: sl()),
     )
+    ..registerLazySingleton<ShareService>(() => const SharePlusService())
     ..registerLazySingleton(() => ThemeModeBloc(sl()));
 
   registerAppsFeature(sl);

@@ -4,6 +4,7 @@
     "package:http/",
     "package:logger/",
     "package:sentry_flutter/",
+    "package:share_plus/",
     "package:shared_preferences/"
   ],
   "decimalFieldNames": [
@@ -61,6 +62,12 @@
       "file": "core/monitoring/monitoring.dart",
       "contains": "package:sentry_flutter/",
       "reason": "Sentry lives only in Monitoring (flutter-packages: one adapter per package)"
+    },
+    {
+      "rule": "no-forbidden-import",
+      "file": "core/share/share_plus_service.dart",
+      "contains": "package:share_plus/",
+      "reason": "share_plus lives only behind ShareService (flutter-packages: one adapter per package)"
     }
   ]
 }
