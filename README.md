@@ -36,23 +36,23 @@ Cor do badge: 004AC6
 
 ## Demo
 
-![Apps](docs/screenshots/apps.png)
+<p align="center"><img alt="Apps" src="docs/screenshots/apps.png" width="260"></p>
 
 | App details | Evidence |
 | --- | --- |
-| ![App details](docs/screenshots/detail.png) | ![Evidence](docs/screenshots/evidence.png) |
+| <img alt="App details" src="docs/screenshots/detail.png" width="220"> | <img alt="Evidence" src="docs/screenshots/evidence.png" width="220"> |
 
 | Packages | Insights |
 | --- | --- |
-| ![Packages](docs/screenshots/packages.png) | ![Insights](docs/screenshots/insights.png) |
+| <img alt="Packages" src="docs/screenshots/packages.png" width="220"> | <img alt="Insights" src="docs/screenshots/insights.png" width="220"> |
 
 | Share | Settings |
 | --- | --- |
-| ![Share](docs/screenshots/share.png) | ![Settings](docs/screenshots/settings.png) |
+| <img alt="Share" src="docs/screenshots/share.png" width="220"> | <img alt="Settings" src="docs/screenshots/settings.png" width="220"> |
 
 | Dark: Apps | Dark: Insights | Dark: Settings |
 | --- | --- | --- |
-| ![Apps, dark](docs/screenshots/apps-dark.png) | ![Insights, dark](docs/screenshots/insights-dark.png) | ![Settings, dark](docs/screenshots/settings-dark.png) |
+| <img alt="Apps, dark" src="docs/screenshots/apps-dark.png" width="170"> | <img alt="Insights, dark" src="docs/screenshots/insights-dark.png" width="170"> | <img alt="Settings, dark" src="docs/screenshots/settings-dark.png" width="170"> |
 
 The screenshots were taken on an Android emulator, with its own apps.
 

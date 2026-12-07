@@ -36,23 +36,23 @@ Cor do badge: 004AC6
 
 ## Demonstração
 
-![Apps](docs/screenshots/apps.png)
+<p align="center"><img alt="Apps" src="docs/screenshots/apps.png" width="260"></p>
 
 | Detalhes do app | Evidências |
 | --- | --- |
-| ![Detalhes do app](docs/screenshots/detail.png) | ![Evidências](docs/screenshots/evidence.png) |
+| <img alt="Detalhes do app" src="docs/screenshots/detail.png" width="220"> | <img alt="Evidências" src="docs/screenshots/evidence.png" width="220"> |
 
 | Pacotes | Insights |
 | --- | --- |
-| ![Pacotes](docs/screenshots/packages.png) | ![Insights](docs/screenshots/insights.png) |
+| <img alt="Pacotes" src="docs/screenshots/packages.png" width="220"> | <img alt="Insights" src="docs/screenshots/insights.png" width="220"> |
 
 | Compartilhar | Configurações |
 | --- | --- |
-| ![Compartilhar](docs/screenshots/share.png) | ![Configurações](docs/screenshots/settings.png) |
+| <img alt="Compartilhar" src="docs/screenshots/share.png" width="220"> | <img alt="Configurações" src="docs/screenshots/settings.png" width="220"> |
 
 | Escuro: Apps | Escuro: Insights | Escuro: Configurações |
 | --- | --- | --- |
-| ![Apps, escuro](docs/screenshots/apps-dark.png) | ![Insights, escuro](docs/screenshots/insights-dark.png) | ![Configurações, escuro](docs/screenshots/settings-dark.png) |
+| <img alt="Apps, escuro" src="docs/screenshots/apps-dark.png" width="170"> | <img alt="Insights, escuro" src="docs/screenshots/insights-dark.png" width="170"> | <img alt="Configurações, escuro" src="docs/screenshots/settings-dark.png" width="170"> |
 
 As capturas de tela foram feitas em um emulador Android, com os apps dele.
 Os textos do app estão em inglês, como no design.
