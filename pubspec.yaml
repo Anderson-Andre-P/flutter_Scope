@@ -58,6 +58,19 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   mocktail: ^1.0.5
 
+# Launcher icon, drawn in Figcraft (page "Flutter Scope · App Icon"). The
+# sources live in assets/icon/, which is not bundled into the app. Regenerate
+# with: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  # The App Store rejects icons with an alpha channel.
+  remove_alpha_ios: true
+  adaptive_icon_background: "assets/icon/icon_background.png"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  adaptive_icon_monochrome: "assets/icon/icon_monochrome.png"
+
 flutter:
   uses-material-design: true
 
