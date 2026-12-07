@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Flutter Scope lists every installed app to look inside its APK for
+         Flutter. Google Play restricts this permission to apps whose core
+         purpose needs it; see the declaration form before publishing. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <application
         android:label="Flutter Scope"
         android:name="${applicationName}"

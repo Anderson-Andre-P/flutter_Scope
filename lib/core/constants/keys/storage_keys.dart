@@ -3,6 +3,7 @@ abstract final class StorageKeys {
   static const authToken = 'auth_token';
   static const themeMode = 'theme_mode';
   static const scanPermission = 'scan_permission';
+  static const scanResult = 'scan_result';
   static const includeSystemApps = 'scan_include_system_apps';
   static const detectOtherFrameworks = 'scan_detect_other_frameworks';
   static const scanOnLaunch = 'scan_on_launch';

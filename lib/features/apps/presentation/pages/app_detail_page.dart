@@ -343,7 +343,8 @@ class _Content extends StatelessWidget {
                         ],
                       ),
                     ),
-                    AppTag(label: packages[i].version, mono: true),
+                    if (packages[i].version.isNotEmpty)
+                      AppTag(label: packages[i].version, mono: true),
                   ],
                 ),
               ),

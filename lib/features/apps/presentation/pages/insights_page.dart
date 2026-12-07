@@ -181,7 +181,8 @@ class _PackageRow extends StatelessWidget {
               ],
             ),
           ),
-          AppTag(label: usage.version, mono: true),
+          if (usage.version.isNotEmpty)
+            AppTag(label: usage.version, mono: true),
         ],
       ),
     );

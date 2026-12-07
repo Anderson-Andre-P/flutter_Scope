@@ -64,6 +64,13 @@ class AppsPage extends StatelessWidget {
           retryLabel: AppsStrings.retry,
           onRetry: () => context.read<AppsBloc>().add(const AppsRefreshed()),
         ),
+        AppsStatus.ready when state.total == 0 => ScopeStateView(
+          icon: Icons.radar,
+          title: AppsStrings.noScanTitle,
+          message: AppsStrings.noScanMessage,
+          primaryLabel: AppsStrings.startScan,
+          onPrimary: onScan,
+        ),
         AppsStatus.ready =>
           state.flutterCount == 0 && state.filter == AppFilter.flutter
               ? ScopeStateView(

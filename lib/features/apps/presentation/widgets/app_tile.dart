@@ -45,7 +45,7 @@ class FrameworkTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) => switch (app.framework) {
     Framework.flutter => AppTag(
-      label: AppsStrings.badgeFlutter(app.frameworkVersion ?? ''),
+      label: AppsStrings.badgeFlutter(app.frameworkVersion),
       tone: AppTone.primary,
     ),
     Framework.reactNative => const AppTag(

@@ -40,6 +40,7 @@ class ExportApps {
 
   String _text(List<ScannedApp> apps) => [
     for (final a in apps)
-      '${a.name} (${a.packageName}) - Flutter ${a.frameworkVersion}',
+      '${a.name} (${a.packageName}) - '
+          'Flutter${a.frameworkVersion == null ? '' : ' ${a.frameworkVersion}'}',
   ].join('\n');
 }

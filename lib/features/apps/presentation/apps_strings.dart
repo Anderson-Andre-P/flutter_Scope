@@ -17,7 +17,8 @@ abstract final class AppsStrings {
 
   static const badgeNative = 'Native';
   static const badgeReactNative = 'React Native';
-  static String badgeFlutter(String version) => 'Flutter $version';
+  static String badgeFlutter(String? version) =>
+      version == null ? 'Flutter' : 'Flutter $version';
 
   static const emptyTitle = 'No Flutter apps found';
   static String emptyMessage(int total) =>
@@ -27,6 +28,12 @@ abstract final class AppsStrings {
   static const emptySearchMessage = 'Try another name or package.';
   static const scanAgain = 'Scan again';
   static const showAll = 'Show all apps';
+
+  static const noScanTitle = 'Scan your device';
+  static const noScanMessage =
+      'Flutter Scope has not looked inside your apps yet. '
+      'A scan takes a moment.';
+  static const startScan = 'Start scan';
 
   static const permissionTitle = 'Allow access to the app list';
   static const permissionMessage =
@@ -59,11 +66,11 @@ abstract final class AppsStrings {
   static const tabEvidence = 'Evidence';
   static const detectionResult = 'Detection result';
   static const packages = 'Packages';
-  static const packagesCaption = 'from pubspec.lock';
+  static const packagesCaption = 'found in the APK';
   static const plugins = 'Plugins';
   static const pluginsCaption = 'with native code';
   static const noPackages = 'No Flutter packages';
-  static const noPackagesMessage = 'Only Flutter apps ship a pubspec.lock.';
+  static const noPackagesMessage = 'Only Flutter apps have packages to list.';
   static const confidenceHigh = 'High confidence';
   static const confidenceMedium = 'Medium confidence';
   static const confidenceLow = 'Low confidence';
