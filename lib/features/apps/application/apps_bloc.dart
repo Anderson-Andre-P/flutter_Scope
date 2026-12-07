@@ -6,6 +6,7 @@ import '../domain/entities/scan.dart';
 import '../domain/usecases/get_apps.dart';
 import '../domain/usecases/get_permission.dart';
 import '../domain/usecases/request_permission.dart';
+import '../domain/usecases/scan_apps.dart';
 import 'apps_event.dart';
 import 'apps_state.dart';
 
@@ -13,10 +14,16 @@ export 'apps_event.dart';
 export 'apps_state.dart';
 
 class AppsBloc extends Bloc<AppsEvent, AppsState> {
-  AppsBloc(this._getPermission, this._requestPermission, this._getApps)
-    : super(const AppsState()) {
+  AppsBloc(
+    this._getPermission,
+    this._requestPermission,
+    this._getApps,
+    this._scanApps,
+  ) : super(const AppsState()) {
     on<AppsStarted>(_onLoad, transformer: restartable());
     on<AppsRefreshed>(_onLoad, transformer: restartable());
+    // Sequential on purpose: every request carries a completer that must run.
+    on<AppsRescanRequested>(_onRescan);
     on<AppsFilterChanged>((e, emit) => emit(state.copyWith(filter: e.filter)));
     on<AppsQueryChanged>((e, emit) => emit(state.copyWith(query: e.query)));
     on<AppsPermissionRequested>(_onPermissionRequested);
@@ -28,6 +35,7 @@ class AppsBloc extends Bloc<AppsEvent, AppsState> {
   final GetPermission _getPermission;
   final RequestPermission _requestPermission;
   final GetApps _getApps;
+  final ScanApps _scanApps;
 
   Future<void> _onLoad(AppsEvent event, Emitter<AppsState> emit) async {
     final permission = await _getPermission(const NoParams());
@@ -40,6 +48,35 @@ class AppsBloc extends Bloc<AppsEvent, AppsState> {
       return;
     }
     await _loadApps(emit);
+  }
+
+  Future<void> _onRescan(
+    AppsRescanRequested event,
+    Emitter<AppsState> emit,
+  ) async {
+    try {
+      if (state.status != AppsStatus.ready) return;
+      emit(state.copyWith(refreshing: true, refreshFailed: false));
+      var failed = false;
+      try {
+        await for (final _ in _scanApps()) {}
+      } on Object {
+        failed = true;
+      }
+      if (failed) {
+        emit(state.copyWith(refreshing: false, refreshFailed: true));
+        return;
+      }
+      final result = await _getApps(const NoParams());
+      emit(
+        result.fold(
+          (apps) => state.copyWith(apps: apps, refreshing: false),
+          (_) => state.copyWith(refreshing: false, refreshFailed: true),
+        ),
+      );
+    } finally {
+      event.done?.complete();
+    }
   }
 
   Future<void> _onPermissionRequested(

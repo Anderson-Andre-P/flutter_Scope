@@ -13,12 +13,20 @@ final class AppsState extends Equatable {
     this.apps = const [],
     this.filter = AppFilter.flutter,
     this.query = '',
+    this.refreshing = false,
+    this.refreshFailed = false,
   });
 
   final AppsStatus status;
   final List<ScannedApp> apps;
   final AppFilter filter;
   final String query;
+
+  /// A pull to refresh is scanning.
+  final bool refreshing;
+
+  /// The last pull to refresh failed; the list is the one from before.
+  final bool refreshFailed;
 
   int get total => apps.length;
   int get flutterCount => apps.where((a) => a.isFlutter).length;
@@ -62,13 +70,24 @@ final class AppsState extends Equatable {
     List<ScannedApp>? apps,
     AppFilter? filter,
     String? query,
+    bool? refreshing,
+    bool? refreshFailed,
   }) => AppsState(
     status: status ?? this.status,
     apps: apps ?? this.apps,
     filter: filter ?? this.filter,
     query: query ?? this.query,
+    refreshing: refreshing ?? this.refreshing,
+    refreshFailed: refreshFailed ?? this.refreshFailed,
   );
 
   @override
-  List<Object?> get props => [status, apps, filter, query];
+  List<Object?> get props => [
+    status,
+    apps,
+    filter,
+    query,
+    refreshing,
+    refreshFailed,
+  ];
 }

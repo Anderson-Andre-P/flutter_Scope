@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 
 import 'apps_state.dart';
@@ -17,6 +19,15 @@ final class AppsStarted extends AppsEvent {
 /// A scan finished or the user pulled to refresh: load the list again.
 final class AppsRefreshed extends AppsEvent {
   const AppsRefreshed();
+}
+
+/// Pull to refresh: scan again where the list is, keeping it on screen.
+/// [done] completes when the scan and the reload are over, whatever the
+/// result, so the refresh indicator knows when to stop.
+final class AppsRescanRequested extends AppsEvent {
+  const AppsRescanRequested([this.done]);
+
+  final Completer<void>? done;
 }
 
 final class AppsFilterChanged extends AppsEvent {
