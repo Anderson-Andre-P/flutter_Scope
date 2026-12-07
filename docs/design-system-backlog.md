@@ -12,7 +12,7 @@ item quando ele estiver pronto.
 2. Escreva o teste primeiro (`test/core/widgets/`), nos dois temas
    (`testBothThemes`).
 3. Use só tokens de `core/theme`, sem valores literais.
-4. Mostre o componente numa tela de demonstração de `lib/features/examples`.
+4. Mostre o componente numa tela de demonstração de `uma tela do app`.
 
 Prioridades: **P1** é o que quase todo app usa e **P2** é útil mas mais
 específico. O template é só para celular: o que o DS indica apenas para web

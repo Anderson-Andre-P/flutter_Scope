@@ -4,15 +4,17 @@ Guidance for Claude Code when working in this repository.
 
 ## Project
 
-**Flutter App Template** — the starting point for new Flutter apps (Android +
-iOS). It ships the whole foundation so a new app only writes its screens:
-feature-first Clean Architecture, Bloc, DI, typed errors, logging, optional
-Sentry, secure + preference storage, an HTTP client, go_router with a
-session-aware redirect, a light/dark design system (tokens + widgets +
-dialogs + snackbars) and example screens (splash, sign in, sign up, a home
-grid of seventeen demos — six screens and eleven component catalogues: widgets,
-bottom bar, modals, bottom sheets, toasts, charts, controls, forms, navigation,
-chat and media, cards — and settings) running on **fake repositories — there is no backend**.
+**Flutter Scope** — an Android + iOS app that lists the apps installed on a
+device and detects which ones were built with Flutter (version, packages and
+the evidence found in the APK). It was started from the Flutter App Template
+and keeps its foundation: feature-first Clean Architecture, Bloc, DI, typed
+errors, logging, optional Sentry, secure + preference storage, an HTTP client,
+go_router and a light/dark design system (tokens + widgets + dialogs +
+snackbars). Screens follow the Flutter Scope design in `Style&Guide.figcraft`
+(pages "Flutter Scope · Light/Dark Screens"); their copy is English, as in the
+design. Data comes from a **fake repository** for now — there is no native
+detection and no backend; `registerAppsFeature` is where a real
+`AppScanRepository` goes. The app has no accounts or sign in.
 
 No flavors: one `lib/main.dart`, optional config via `--dart-define`
 (`API_BASE_URL`, `SENTRY_DSN`) or `--dart-define-from-file=.env.json`.
@@ -37,7 +39,6 @@ because they must hold even when a skill is not loaded.
 | making a screen or widget accessible (screen reader, tap targets, text scale, contrast) or auditing it | `flutter-accessibility` |
 | writing or fixing a test | `flutter-testing-conventions` |
 | reviewing a diff or PR for Dart quality (naming, errors and logs, switch, widget hygiene) | `flutter-dart-style` |
-| starting a new app from this template (rename, remove examples) | `new-app-bootstrap` |
 | adding, swapping, removing or upgrading a package (pubspec) | `flutter-packages` |
 | committing | `git-commit-conventions` |
 | before handing work back | `check-layers` + `audit-golden-rules` (python3 scripts; baselines in `.claude/skill-config/`) |
@@ -129,14 +130,13 @@ python3 tool/validate_skills.py
 ```
 lib/
   main.dart            bootstrap: config, DI, Sentry (optional), router, runApp
-  app/                 App (theme, pt-BR, blocs) + navigation/ (routes, redirect)
+  app/                 App (theme, pt-BR, blocs) + navigation/ (routes, router)
   core/                config/ constants/ di/ error/ logging/ monitoring/ network/
-                       session/ storage/ theme/ usecase/ utils/ widgets/
+                       storage/ theme/ usecase/ utils/ widgets/
   features/
-    auth/              splash, sign in, sign up (fake repository)
-    examples/          disposable demo screens on fake data (see README)
-    home/              shell with bottom nav + grid linking the demos
-    settings/          settings tab: account menu, theme mode, version, sign out
+    apps/              list, scan, detail, insights and share (fake repository)
+    home/              shell with the three-tab bottom navigation
+    settings/          scan and notification switches, kept in preferences
 assets/                images/ vectors/ audios/ fonts/
 scripts/  tool/  .claude/  .githooks/
 ```
