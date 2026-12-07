@@ -36,23 +36,21 @@ Cor do badge: 004AC6
 
 ## Demonstração
 
-<p align="center"><img alt="Apps" src="docs/screenshots/apps.png" width="260"></p>
+<div align="center">
 
-| Detalhes do app | Evidências |
-| --- | --- |
-| <img alt="Detalhes do app" src="docs/screenshots/detail.png" width="220"> | <img alt="Evidências" src="docs/screenshots/evidence.png" width="220"> |
+| Apps | Detalhes do app | Evidências |
+| :---: | :---: | :---: |
+| <img alt="Apps" src="docs/screenshots/apps.png" width="200"> | <img alt="Detalhes do app" src="docs/screenshots/detail.png" width="200"> | <img alt="Evidências" src="docs/screenshots/evidence.png" width="200"> |
 
-| Pacotes | Insights |
-| --- | --- |
-| <img alt="Pacotes" src="docs/screenshots/packages.png" width="220"> | <img alt="Insights" src="docs/screenshots/insights.png" width="220"> |
-
-| Compartilhar | Configurações |
-| --- | --- |
-| <img alt="Compartilhar" src="docs/screenshots/share.png" width="220"> | <img alt="Configurações" src="docs/screenshots/settings.png" width="220"> |
+| Insights | Compartilhar | Configurações |
+| :---: | :---: | :---: |
+| <img alt="Insights" src="docs/screenshots/insights.png" width="200"> | <img alt="Compartilhar" src="docs/screenshots/share.png" width="200"> | <img alt="Configurações" src="docs/screenshots/settings.png" width="200"> |
 
 | Escuro: Apps | Escuro: Insights | Escuro: Configurações |
-| --- | --- | --- |
-| <img alt="Apps, escuro" src="docs/screenshots/apps-dark.png" width="170"> | <img alt="Insights, escuro" src="docs/screenshots/insights-dark.png" width="170"> | <img alt="Configurações, escuro" src="docs/screenshots/settings-dark.png" width="170"> |
+| :---: | :---: | :---: |
+| <img alt="Escuro: Apps" src="docs/screenshots/apps-dark.png" width="200"> | <img alt="Escuro: Insights" src="docs/screenshots/insights-dark.png" width="200"> | <img alt="Escuro: Configurações" src="docs/screenshots/settings-dark.png" width="200"> |
+
+</div>
 
 As capturas de tela foram feitas em um emulador Android, com os apps dele.
 Os textos do app estão em inglês, como no design.

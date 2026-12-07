@@ -36,23 +36,21 @@ Cor do badge: 004AC6
 
 ## Demo
 
-<p align="center"><img alt="Apps" src="docs/screenshots/apps.png" width="260"></p>
+<div align="center">
 
-| App details | Evidence |
-| --- | --- |
-| <img alt="App details" src="docs/screenshots/detail.png" width="220"> | <img alt="Evidence" src="docs/screenshots/evidence.png" width="220"> |
+| Apps | App details | Evidence |
+| :---: | :---: | :---: |
+| <img alt="Apps" src="docs/screenshots/apps.png" width="200"> | <img alt="App details" src="docs/screenshots/detail.png" width="200"> | <img alt="Evidence" src="docs/screenshots/evidence.png" width="200"> |
 
-| Packages | Insights |
-| --- | --- |
-| <img alt="Packages" src="docs/screenshots/packages.png" width="220"> | <img alt="Insights" src="docs/screenshots/insights.png" width="220"> |
-
-| Share | Settings |
-| --- | --- |
-| <img alt="Share" src="docs/screenshots/share.png" width="220"> | <img alt="Settings" src="docs/screenshots/settings.png" width="220"> |
+| Insights | Share | Settings |
+| :---: | :---: | :---: |
+| <img alt="Insights" src="docs/screenshots/insights.png" width="200"> | <img alt="Share" src="docs/screenshots/share.png" width="200"> | <img alt="Settings" src="docs/screenshots/settings.png" width="200"> |
 
 | Dark: Apps | Dark: Insights | Dark: Settings |
-| --- | --- | --- |
-| <img alt="Apps, dark" src="docs/screenshots/apps-dark.png" width="170"> | <img alt="Insights, dark" src="docs/screenshots/insights-dark.png" width="170"> | <img alt="Settings, dark" src="docs/screenshots/settings-dark.png" width="170"> |
+| :---: | :---: | :---: |
+| <img alt="Dark: Apps" src="docs/screenshots/apps-dark.png" width="200"> | <img alt="Dark: Insights" src="docs/screenshots/insights-dark.png" width="200"> | <img alt="Dark: Settings" src="docs/screenshots/settings-dark.png" width="200"> |
+
+</div>
 
 The screenshots were taken on an Android emulator, with its own apps.
 
